@@ -1,0 +1,122 @@
+Objective:
+Update the platform to fully support multiple vendors, improve the admin and vendor panels, implement VIP and subscription features, enhance homepage layout, and integrate tracking and user/vendor interactions.
+
+1️⃣ Admin Panel
+
+Admin panel must be fully functional to manage:
+
+Users
+
+Vendors
+
+Orders
+
+Balances
+
+Disputes
+
+Categories / Collections (ability to add new or select from dropdown)
+
+Admin can add vendor balances when users deposit.
+
+Admin can view and manage disputes submitted by users or vendors.
+
+2️⃣ Vendor Management
+
+Add a Vendor Tab in the admin panel.
+
+Vendors should have their own vendor panel similar to admin panel, with permissions scoped to:
+
+Their products
+
+Their orders
+
+Their sales reports
+
+Vendors can manage their own products, pricing, and inventory.
+
+Vendors can see orders, update statuses, and track shipments.
+
+Vendor name and info must be displayed on listings and homepage where relevant.
+
+Vendors should appear in user chat when interacting regarding orders or inquiries.
+
+3️⃣ User Features
+
+Users must see order tracking information for their orders in real-time.
+
+Users can interact with vendors through chat.
+
+VIP features:
+
+Subscription-based VIP system
+
+Same-day order perks
+
+Discount vouchers for VIP subscribers
+
+4️⃣ Homepage Layout
+
+Featured Section
+
+Hide button optional
+
+Display 4 cards
+
+Can include featured vendors, products, or promotions
+
+Listing Section
+
+Display vendor products
+
+Include vendor info (name, logo, etc.)
+
+Styled consistently with homepage theme
+
+Homepage design should clearly reflect multiple vendors, distinct from single-vendor setup.
+
+5️⃣ Product / Category Management
+
+Existing category/collection UI must allow:
+
+Selecting from dropdown
+
+Adding new categories or collections
+
+Ensure that admin panel updates reflect on homepage and vendor panels automatically.
+
+6️⃣ Tracking & Order Management
+
+When tracking is added:
+
+Users must see it on their dashboard
+
+Vendors can update status
+
+Admin can manage and view all tracking information
+
+Disputes can be submitted by users, handled by admin.
+
+7️⃣ Style & UI
+
+Implement vendor-specific styling where needed:
+
+Homepage
+
+Listings
+
+Cards
+
+Ensure the system remains user-friendly and easy to navigate despite multiple vendors.
+
+✅ End Result:
+
+Multiple vendors supported
+
+Vendor panel works like admin panel with limited scope
+
+Users can track orders, interact with vendors, and access VIP perks
+
+Homepage highlights featured content and vendor listings
+
+Admin panel manages users, vendors, orders, balances, disputes, and categories

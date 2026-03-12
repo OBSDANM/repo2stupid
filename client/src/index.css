@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', sans-serif;
+    --font-display: 'Sora', sans-serif;
+
+    --background: 0 0% 0%;
+    --foreground: 0 0% 90%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 90%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 90%;
+
+    --primary: 0 0% 70%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 90%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 90%;
+
+    --border: 0 0% 13%;
+    --input: 0 0% 10%;
+    --ring: 0 0% 70%;
+
+    --radius: 1rem;
+
+    --glass-bg: rgba(10, 10, 10, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.07);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--glass-bg)] backdrop-blur-xl border border-[var(--glass-border)] shadow-2xl;
+  }
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+    font-family: var(--font-sans);
+    background-color: #000000;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='160' viewBox='0 0 1440 160'%3E%3Cpath fill='none' stroke='rgba(255,255,255,0.055)' stroke-width='1.5' d='M0 80 C180 40, 360 120, 540 80 S900 40, 1080 80 S1440 120, 1440 80'/%3E%3Cpath fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1' d='M0 110 C180 70, 360 150, 540 110 S900 70, 1080 110 S1440 150, 1440 110'/%3E%3Cpath fill='none' stroke='rgba(255,255,255,0.025)' stroke-width='1' d='M0 50 C180 10, 360 90, 540 50 S900 10, 1080 50 S1440 90, 1440 50'/%3E%3C/svg%3E");
+    background-repeat: repeat-y;
+    background-size: 100% 160px;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-wavy-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='160' viewBox='0 0 1440 160'%3E%3Cpath fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1.5' d='M0 80 C180 40, 360 120, 540 80 S900 40, 1080 80 S1440 120, 1440 80'/%3E%3Cpath fill='none' stroke='rgba(255,255,255,0.025)' stroke-width='1' d='M0 110 C180 70, 360 150, 540 110 S900 70, 1080 110 S1440 150, 1440 110'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 100% 160px;
+}

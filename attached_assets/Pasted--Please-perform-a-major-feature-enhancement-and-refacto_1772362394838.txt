@@ -1,0 +1,37 @@
+"Please perform a major feature enhancement and refactor for my project based on the following requirements. I need to maintain the existing 'Glassmorphism' dark-theme UI style while implementing these functional changes:
+
+
+1. Featured Listings Logic Fix: > * Currently, the 'Promoted/Featured' section shows vendor names; change this so it displays Vendor Products instead. * Implement a Carousel/Slider for the featured products list. 
++2
+
+Use a 'First-Come, First-Served' logic for featured slots—listings stay featured in order of purchase until they expire.
+
+2. Admin Category Management:
+
+In the Admin Panel, make the Product Categories draggable (using a library like dnd-kit or react-beautiful-dnd).
+
+This must allow me as an admin to manually set the display order of categories on the frontend.
+
+3. Real-Time Chat System:
+
+Add a direct messaging/chat system between Buyers and Vendors.
+* Logic Trigger: Once a package is marked as 'Delivered', the chat for that specific order should be automatically hidden/archived to protect privacy. 
+
+4. Frontend UX Fixes:
+
+Implement a 'Scroll to Top' behavior: whenever a user clicks a link or navigates to a new page, the window must automatically scroll to the top of the page.
+
+5. Product Management & Withdrawals:
+* Vendor Dashboard: In the 'My Products' table, ensure there is a clear Action Button for deleting products. * Financials: Create a Withdrawal System for vendors to request their earned balance. 
++2
+
+Admin Panel: Add a dedicated Withdrawal Management page for admins to review and approve vendor payout requests.
+
+6. Order Tracking & Shipping Enhancements:
+
+User Side: Enhance the 'My Orders' page with a more detailed design, including an ETA (Estimated Time of Arrival) for each shipment.
+
+Vendor Side: Place the buyer's shipping information inside a styled container. Add a 'Click to Copy' functionality so vendors can instantly copy the address for labels. 
++1
+
+Please ensure all new database schemas (for chat, withdrawals, and category order) are properly synced using Drizzle ORM."

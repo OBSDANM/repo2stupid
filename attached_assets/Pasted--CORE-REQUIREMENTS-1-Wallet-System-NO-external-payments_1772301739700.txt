@@ -1,0 +1,269 @@
+🔥 CORE REQUIREMENTS
+1️⃣ Wallet System (NO external payments)
+
+Each user has a wallet balance in PHP.
+
+Users CANNOT deposit themselves.
+
+Only Admin can manually add or subtract balance.
+
+Orders deduct from wallet balance.
+
+If insufficient balance → block checkout.
+
+Wallet transaction history must be stored.
+
+Show wallet balance in user dashboard.
+
+2️⃣ Simplified Checkout
+
+Remove crypto / PGP / complex checkout.
+
+Replace with:
+
+Shipping Address form
+
+Shipping method selection
+
+Automatic shipping fee calculation
+
+Automatic tax calculation (12% VAT Philippines)
+
+Order summary (Subtotal + Shipping + Tax + Total)
+
+Confirm Order button
+
+Payment method:
+→ Wallet Balance only
+
+3️⃣ Admin Panel (Full Control System)
+
+Create a secure admin dashboard with:
+
+Admin Features:
+
+Add / Edit / Delete products
+
+Manage stock
+
+Manage categories
+
+Upload product images
+
+Set shipping fees
+
+Set tax rate
+
+View all users
+
+Manually add / subtract wallet balance
+
+View wallet transaction history
+
+View all orders
+
+Change order status:
+
+Pending
+
+Paid
+
+Processing
+
+Shipped
+
+Delivered
+
+Cancelled
+
+Add tracking number
+
+Generate invoice
+
+View revenue analytics
+
+Dashboard stats:
+
+Total sales
+
+Total users
+
+Total orders
+
+Low stock alerts
+
+Admin login must be role-based and secure.
+
+4️⃣ User Features
+
+Register / Login system
+
+Secure authentication (JWT or session)
+
+View wallet balance
+
+View orders
+
+View invoices
+
+Update shipping address
+
+Leave product reviews
+
+Track order status
+
+5️⃣ Product System
+
+Each product must have:
+
+Name
+
+Slug
+
+Description
+
+Category
+
+Price (PHP)
+
+Stock quantity
+
+SKU
+
+Image upload
+
+Status (active / inactive)
+
+Created date
+
+Features:
+
+Search
+
+Filter by category
+
+Related products
+
+Low stock warning
+
+6️⃣ Order System
+
+Each order must include:
+
+Unique Order ID
+
+User ID
+
+Products list
+
+Subtotal
+
+Shipping fee
+
+Tax
+
+Total amount
+
+Wallet deduction
+
+Order status
+
+Tracking number
+
+Timestamps
+
+Stock must automatically decrease when order is placed.
+
+7️⃣ Shipping & Tax System
+
+Philippine VAT 12% (configurable in admin)
+
+Flat rate shipping or region-based
+
+Shipping stored per order
+
+Shipping editable in admin
+
+8️⃣ Database Design
+
+Use:
+
+Node.js + Express
+
+MongoDB (or PostgreSQL if better structured)
+
+REST API architecture
+
+Create models for:
+
+Users
+
+Admins
+
+Products
+
+Categories
+
+Orders
+
+WalletTransactions
+
+Reviews
+
+Settings
+
+9️⃣ Security Requirements
+
+Password hashing (bcrypt)
+
+Role-based access (admin / user)
+
+Protected routes
+
+Input validation
+
+Prevent negative wallet deduction
+
+Prevent ordering out-of-stock products
+
+🔟 UI
+
+Keep my existing Tailwind design
+
+Replace branding with Cubesandseas
+
+Logo = "CS"
+
+Show wallet balance in header when logged in
+
+Show admin link only for admins
+
+Convert USD to PHP everywhere
+
+Remove all crypto elements
+
+🎯 IMPORTANT
+
+Build this as a complete production-ready webshop.
+
+Generate:
+
+Folder structure
+
+Backend API routes
+
+Database schema
+
+Frontend modifications
+
+Admin dashboard layout
+
+Sample seed data
+
+Setup instructions
+
+How to run locally
+
+How to deploy
+
+Make it clean, scalable, and secure.

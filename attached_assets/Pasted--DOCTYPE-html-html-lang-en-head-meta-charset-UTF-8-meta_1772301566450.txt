@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperWave Webshop Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* New Monochrome Palette */
+        /*
+        Primary Accent: #333333 (Dark Gray/Black)
+        Secondary Accent/Wave Background: #DDDDDD (Light Gray)
+        Main Background: #1A1A1A (Near Black)
+        Content Blocks: #333333 (Dark Gray)
+        Button Highlight: #AAAAAA (Mid Gray)
+        */
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1A1A1A; /* Near Black Main Background */
+            /* Distinct wavy background using light gray wave on near black background */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20' viewBox='0 0 100 20'%3E%3Cpath d='M0 10 C 25 0, 75 20, 100 10' stroke='%23333333' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-size: 100px 20px;
+        }
+
+        .header-footer-bg {
+            background-color: #333333; /* Dark Gray for Header/Footer */
+        }
+
+        .main-content-bg {
+            background-color: #4a4a4a; /* Slightly lighter gray for block contrast */
+        }
+        
+        /* Darker content blocks with distinct border and shadow for pages like Login/Cart */
+        .page-block-bg {
+            background-color: #333333;
+            border: 2px solid #555555; /* Medium Gray Border */
+            box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+        }
+
+        /* Dark Gray section containers (e.g., input fields, general content dividers) */
+        .section-container-bg {
+            background-color: rgba(51, 51, 51, 0.85); 
+            border: 1px solid #555555;
+        }
+
+        .btn-primary {
+            background-image: linear-gradient(to bottom, #AAAAAA, #777777); /* Light to Mid Gray Gradient */
+            border: 1px solid #555555;
+            color: #1A1A1A; /* Dark text on light button */
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        }
+        
+        .btn-primary:disabled {
+            background-image: linear-gradient(to bottom, #555, #333);
+            color: #777;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .nav-link {
+            color: white;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #AAAAAA; /* Gray hover color */
+        }
+        
+        /* --- MYCOPH Banner Styles --- */
+        .mycoph-banner-container {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            /* Full width styling */
+            width: 100vw;
+            margin-left: calc(50% - 50vw); /* Centers it and makes it full width */
+            background-color: #333333;
+        }
+        .mycoph-banner-text {
+            font-size: clamp(2rem, 8vw, 4rem); /* Responsive large text */
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            line-height: 1;
+            color: white;
+        }
+        
+        /* --- CLONED PRODUCT CARD STYLES --- */
+        .product-card {
+            background-color: #4a4a4a; /* Mid Gray product background */
+            border: 2px solid #555555;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .product-card:hover {
+             transform: scale(1.02);
+             box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .product-card-image-wrapper {
+             /* Wrapper to match the distinct image area style */
+            position: relative;
+            width: 100%;
+            padding-top: 75%; /* 4:3 aspect ratio */
+            overflow: hidden;
+            background-color: #666666; /* Light Gray background behind image */
+            border-bottom: 2px solid #999999;
+        }
+        
+        .product-card-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Placeholder for the custom product image graphic look */
+            filter: brightness(1.2) contrast(1.1); 
+        }
+
+        /* Custom scrollbar to match the theme */
+        ::-webkit-scrollbar {
+          width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #1A1A1A;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #777777;
+          border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #AAAAAA;
+        }
+
+        /* Custom styles for the product added notification */
+        .product-added-notification {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #28a745; /* Green */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .product-added-notification.show {
+            opacity: 1;
+        }
+
+        /* Cart page product styling */
+        .cart-item-card {
+            background-color: #333333; /* Dark gray for cart items */
+            border: 1px solid #555555;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .cart-item-card .remove-item-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background-color: transparent;
+            border: none;
+            color: #ccc;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .cart-item-card .remove-item-btn:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Product Added Notification --><div id="product-added-notification" class="product-added-notification hidden">
+        Product has been added to cart.
+    </div>
+
+     <!-- Review Modal --><div id="review-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-70">
+        <div class="bg-[#333333] p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-4">Leave a Review</h2>
+            <div class="mb-4">
+                <label for="review-rating" class="block mb-2 text-white">Rating</label>
+                <select id="review-rating" class="w-full section-container-bg p-3 rounded-md border border-[#555555] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★☆</option>
+                    <option value="3">★★★☆☆</option>
+                    <option value="2">★★☆☆☆</option>
+                    <option value="1">★☆☆☆☆</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label for="review-text" class="block mb-2 text-white">Review</label>
+                <textarea id="review-text" rows="4" placeholder="Share your experience..." class="w-full section-container-bg p-3 rounded-md border border-[#555555] focus:outline-none focus:ring-2 focus:ring-gray-400"></textarea>
+            </div>
+            <div class="flex justify-end space-x-4">
+                <button id="cancel-review-btn" class="btn-primary bg-gray-600 hover:bg-gray-700 text-white rounded-md px-6 py-2">Cancel</button>
+                <button id="submit-review-btn" class="btn-primary rounded-md px-6 py-2">Submit</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Wrapper --><div class="min-h-screen flex flex-col">
+
+        <!-- Header --><header class="header-footer-bg shadow-lg sticky top-0 z-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Flex container for logo, nav, and login/mobile button --><div class="flex items-center justify-between h-16 md:h-20">
+                    <!-- MYCOPH Logo/Name (Left) --><a data-target="home-page" class="nav-link font-black text-xl md:text-2xl tracking-wider uppercase z-20">MYCOPH</a>
+                    
+                    <!-- Desktop Navigation (Center/Main Links) --><nav id="main-nav" class="hidden md:flex items-center space-x-6">
+                        <a data-target="home-page" class="nav-link active">Home</a>
+                        <a data-target="products-page" class="nav-link">Products</a>
+                        <a data-target="reviews-page" class="nav-link">Reviews</a>
+                        <a data-target="about-page" class="nav-link">About Us</a>
+                        <a data-target="pgp-page" class="nav-link">PGP</a>
+                        <a data-target="cart-page" class="nav-link">Cart [<span id="cart-count">0</span>]</a>
+                    </nav>
+                    
+                    <!-- Login Button & Mobile Menu Button (Right) --><div class="flex items-center space-x-4">
+                         <a data-target="login-page" id="login-btn" class="nav-link btn-primary rounded-md px-4 py-1 md:px-6 md:py-2 text-sm">Login</a>
+                         <button id="logout-btn" class="nav-link btn-primary rounded-md px-4 py-1 md:px-6 md:py-2 text-sm hidden">Logout</button>
+                          <!-- Mobile Menu Button --><div class="md:hidden">
+                            <button id="hamburger-btn" class="text-white focus:outline-none z-70">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                            </button>
+                          </div>
+                    </div>
+                </div>
+            </div>
+             <!-- Persistent Navigation for Logged-In Users (Hidden by default) --><div id="logged-in-nav" class="hidden header-footer-bg shadow-md border-t border-gray-600">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-2">
+                    <nav class="flex justify-start space-x-6 text-sm md:text-base">
+                        <a data-target="orders-page" class="nav-link">Orders</a>
+                        <a data-target="invoices-page" class="nav-link">Invoices</a>
+                        <a data-target="support-page" class="nav-link">Support</a>
+                        <a data-target="account-page" class="nav-link">Account</a>
+                        <span id="welcome-message" class="ml-auto text-gray-400">Welcome back, mycoph420</span>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Menu (Hidden by default) --><div id="mobile-nav" class="hidden fixed inset-0 bg-gray-900 bg-opacity-95 z-[99] flex flex-col items-center justify-center space-y-6">
+            <a data-target="home-page" class="nav-link text-2xl font-bold">Home</a>
+            <a data-target="products-page" class="nav-link text-2xl font-bold">Products</a>
+            <a data-target="reviews-page" class="nav-link text-2xl font-bold">Reviews</a>
+            <a data-target="about-page" class="nav-link text-2xl font-bold">About Us</a>
+            <a data-target="pgp-page" class="nav-link text-2xl font-bold">PGP</a>
+            <a data-target="cart-page" class="nav-link text-2xl font-bold">Cart</a>
+        </div>
+
+
+        <!-- Main Content Area --><main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Home Page (1:1 Clone) --><div id="home-page" class="page-content">
+                
+                 <!-- MYCOPH Banner Section --><div class="mycoph-banner-container text-center py-12 md:py-16 mb-8">
+                    <h1 class="mycoph-banner-text">MYCOPH</h1>
+                    <p class="text-gray-300 text-lg md:text-xl tracking-wider mt-2">YOUR GATEWAY TO THE COSMOS</p>
+                </div>
+
+                <!-- FEATURED PRODUCTS SECTION --><div class="section-container-bg rounded-lg p-6 mb-8 shadow-xl">
+                    <h2 class="text-2xl font-bold mb-4 text-center border-b-2 border-gray-400 pb-2">Featured Products</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6">
+                        <!-- Featured Product 1 --><div class="product-card rounded-lg overflow-hidden shadow-lg">
+                            <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Cupid+Gates" alt="🍄 SUPER SALE💯 🍄 CUPID GATES💘 10.5g" class="w-full" onerror="this.onerror=null;this.src='https://placehold.co/400x300/666666/1A1A1A?text=Error';"></div>
+                            <div class="p-2 text-center">
+                                <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 CUPID GATES💘 10.5g</h3>
+                                <p class="text-xs text-gray-400">₱1680</p>
+                                <p class="text-xs font-bold text-gray-300 mt-1">Stock: 50</p>
+                                <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="cupid-gates-10-5g">View Product</button>
+                            </div>
+                        </div>
+                        <!-- Featured Product 2 --><div class="product-card rounded-lg overflow-hidden shadow-lg">
+                            <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Jack+Frost" alt="🍄 SUPER SALE💯 🍄 JACK FROST❄️ 10.5g" class="w-full" onerror="this.onerror=null;this.src='https://placehold.co/400x300/666666/1A1A1A?text=Error';"></div>
+                            <div class="p-2 text-center">
+                                <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 JACK FROST❄️ 10.5g</h3>
+                                <p class="text-xs text-gray-400">₱1680</p>
+                                <p class="text-xs font-bold text-gray-300 mt-1">Stock: 30</p>
+                                <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="jack-frost-10-5g">View Product</button>
+                            </div>
+                        </div>
+                        <!-- Featured Product 3 --><div class="product-card rounded-lg overflow-hidden shadow-lg">
+                            <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Capsules" alt="🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 20caps" class="w-full" onerror="this.onerror=null;this.src='https://placehold.co/400x300/666666/1A1A1A?text=Error';"></div>
+                            <div class="p-2 text-center">
+                                <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 20caps</h3>
+                                <p class="text-xs text-gray-400">₱1219</p>
+                                <p class="text-xs font-bold text-gray-300 mt-1">Stock: 100</p>
+                                <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="microdosing-capsule-20">View Product</button>
+                            </div>
+                        </div>
+                        <!-- Featured Product 4 --><div class="product-card rounded-lg overflow-hidden shadow-lg">
+                            <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Chocolate" alt="🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 24 Blocks🍫" class="w-full" onerror="this.onerror=null;this.src='https://placehold.co/400x300/666666/1A1A1A?text=Error';"></div>
+                            <div class="p-2 text-center">
+                                <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 24 Blocks🍫</h3>
+                                <p class="text-xs text-gray-400">₱1549</p>
+                                <p class="text-xs font-bold text-gray-300 mt-1">Stock: 50</p>
+                                <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="chocolate-bar-24">View Product</button>
+                            </div>
+                        </div>
+                        <!-- Featured Product 5 --><div class="product-card rounded-lg overflow-hidden shadow-lg">
+                            <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Gummies" alt="🍄 SUPER SALE💯 🍄 GUMMIES🍬 5pcs" class="w-full" onerror="this.onerror=null;this.src='https://placehold.co/400x300/666666/1A1A1A?text=Error';"></div>
+                            <div class="p-2 text-center">
+                                <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 GUMMIES🍬 5pcs</h3>
+                                <p class="text-xs text-gray-400">₱949</p>
+                                <p class="text-xs font-bold text-gray-300 mt-1">Stock: 90</p>
+                                <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="gummies-5">View Product</button>
+                            </div>
+                        </div>
+                        <!-- Featured Product 6 --><div class="product-card rounded-lg overflow-hidden shadow-lg">
+                            <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Blotter" alt="🎨 SUPER SALE💯 🎨 DSL🖼 1blot" class="w-full" onerror="this.onerror=null;this.src='https://placehold.co/400x300/666666/1A1A1A?text=Error';"></div>
+                            <div class="p-2 text-center">
+                                <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🎨 SUPER SALE💯 🎨 DSL🖼 1blot</h3>
+                                <p class="text-xs text-gray-400">₱795</p>
+                                <p class="text-xs font-bold text-gray-300 mt-1">Stock: 120</p>
+                                <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="dsl-blotter-1">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-6"><button data-target="products-page" class="nav-link btn-primary rounded-md px-6 py-2 text-sm">View All Products</button></div>
+                </div>
+
+                <!-- COMBINED ABOUT US & FAQ SECTION --><div class="section-container-bg rounded-lg p-6 mb-8 shadow-xl space-y-6">
+                    
+                    <!-- About Us Content Block (Dark Gray) --><div class="page-block-bg rounded-lg p-4 space-y-4">
+                        <h2 class="text-xl font-bold text-center mb-4">ABOUT MYCO PH 🇵🇭</h2>
+                        <p>For many years selling through different platforms, you meet a vendor with a lot of experience!<br>
+                        All our products are from high quality and produced by us and other trusted suppliers that are well known.</p>
+                        <p>We have switch from name many times in the past years to stay under the radar and make sure we are safe, you probably did an order at us in the past . =)</p>
+                        <p>Specialized in RETAIL/BULK shipments! Through all the past years we have many experience shipping parcel shipments into almost all part of the country. We use different shipping strategies for every order.</p>
+                        <p>We always looks from order to order on how to handle with top security in different places. </p>
+                        <p>If you have any questions, feel free to ask! Try an order at us and you will never regret!</p>
+                        <p class="font-bold text-center mt-4">MYCO PH 🇵🇭 - READ THAT AGAIN</p>
+                    </div>
+
+                    <!-- FAQ Content Block (Dark Gray) --><div class="page-block-bg rounded-lg p-4 space-y-4">
+                        <h2 class="text-xl font-bold text-center mb-4">SHIPMENT PROCESS</h2>
+                        <p>All shipments will be shipped in 1-5 working days.</p>
+                        <p>We use different shipping strategies for different products and quantities and make your sure the pack has zero chance of being intercepted.</p>
+                        <p>The products that we sent will be sent securely and as safely as possible. All products are professional packaged and have a almost zero % to be busted.</p>
+                        <p>The product will go trough a well practiced stealth procedure that includes vacuum sealing, mylar bags and bad odor removal by washing.</p>
+                    
+                        <hr class="border-gray-600 my-4">
+                    
+                        <h2 class="text-xl font-bold text-center mb-4">REFUND & RESHIP</h2>
+                        <p>Do not worry if an order don't arrive. We give our customers an full refund/reshipment, contact us before placing any review. We would like to solve any issue.</p>
+                        <p>Claims of missing order must provide a video of unpacking their order to be eligible for a refund/reshipment. </p>
+                    
+                        <hr class="border-gray-600 my-4">
+                    
+                        <h2 class="text-xl font-bold text-center mb-4">TRACKING SHIPMENTS</h2>
+                        <p>A screenshot of your Tracking will be shared after 2 days of shipment to check the status of your package</p>
+                    
+                        <hr class="border-gray-600 my-4">
+                    
+                        <h2 class="text-xl font-bold text-center mb-4">ADDRESS FORMAT</h2>
+                        <p>Please send you address like this:</p>
+                        <pre class="bg-gray-800 p-2 rounded-md text-sm whitespace-pre-wrap">name:
+Contact Number:
+
+Address:
+Barangay:
+Region:
+Province:
+City:
+Zip code:</pre>
+                        <p class="mt-2">Example:</p>
+                        <pre class="bg-gray-800 p-2 rounded-md text-sm whitespace-pre-wrap">Name: Juan Dela Cruz
+Contact Number: 0912 345 6789
+
+Address: 8 Sto. Nino St. 
+Barangay:  88
+Region: NCR
+Province: Metro Manila
+City: Quezon City
+Zip Code: 1118</pre>
+                        <p class="mt-2">If you don't know some part your address, search it up on google maps.</p>
+                    
+                        <hr class="border-gray-600 my-4">
+                    
+                        <h2 class="text-xl font-bold text-center mb-4">THANK YOU</h2>
+                        <p>Thank you for the patience to read our policies and have a look at our profile.</p>
+                        <p>We are looking forward for your interests!</p>
+                        <p>All blessings from Myco PH🇵🇭!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Products Page (Updated Monochrome) --><div id="products-page" class="page-content hidden">
+                <!-- Filter/Search Bar Section --><div class="section-container-bg rounded-lg p-4 mb-8 shadow-xl flex flex-col md:flex-row items-stretch md:items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <select class="w-full md:w-auto section-container-bg p-3 rounded-md border border-[#555555] focus:outline-none focus:ring-2 focus:ring-gray-400 text-sm text-white bg-opacity-50">
+                        <option value="all" class="bg-[#333333]">Filter by Category</option>
+                        <option value="dried-mushrooms" class="bg-[#333333]">Dried Mushrooms</option>
+                        <option value="microdosing-capsules" class="bg-[#333333]">Mushroom Microdosing Capsules</option>
+                        <option value="infused-edibles" class="bg-[#333333]">Mushroom Infused Edibles</option>
+                        <option value="blotter-art" class="bg-[#333333]">Blotter Art</option>
+                    </select>
+                    <div class="flex flex-grow items-center border-2 border-[#555555] rounded-md overflow-hidden">
+                        <input type="text" placeholder="Search..." class="w-full bg-transparent p-2 focus:outline-none placeholder-gray-400 text-white">
+                        <button class="btn-primary rounded-none px-6 py-2 text-sm h-full">Search</button>
+                    </div>
+                </div>
+
+                <!-- Dried Mushrooms Category --><h2 class="text-3xl font-bold mb-4 border-b-2 border-gray-400 pb-1">Dried Mushrooms</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 mb-12">
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Cupid+Gates" alt="🍄 SUPER SALE💯 🍄 CUPID GATES💘 10.5g" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 CUPID GATES💘 10.5g</h3>
+                            <p class="text-xs text-gray-400">₱1680</p>
+                            <p class="text-xs font-bold text-gray-300 mt-1">Stock: 50</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="cupid-gates-10-5g">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Albino+A%2B" alt="🍄 SUPER SALE💯 🍄 ALBINO A+🤍10.5g" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 ALBINO A+🤍10.5g</h3>
+                            <p class="text-xs text-gray-400">₱1680</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 45</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="albino-a-plus-10-5g">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Jack+Frost" alt="🍄 SUPER SALE💯 🍄 JACK FROST❄️ 10.5g" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 JACK FROST❄️ 10.5g</h3>
+                            <p class="text-xs text-gray-400">₱1680</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 30</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="jack-frost-10-5g">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Tidal+Wave" alt="🍄 SUPER SALE💯 🍄 TIDAL WAVE🌊 10.5g" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 TIDAL WAVE🌊 10.5g</h3>
+                            <p class="text-xs text-gray-400">₱1680</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 60</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="tidal-wave-10-5g">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=PE6" alt="🍄 SUPER SALE💯 🍄 PE6🍆 10.5g" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 PE6🍆 10.5g</h3>
+                            <p class="text-xs text-gray-400">₱1680</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 70</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="pe6-10-5g">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Natalensis" alt="🍄 SUPER SALE💯 🍄 NATALENSIS🍜 (RARE💎)" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 NATALENSIS🍜 (RARE💎)</h3>
+                            <p class="text-xs text-gray-400">₱1280 - ₱2460</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 20</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="natalensis">View Product</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mushroom Microdosing Capsules Category --><h2 class="text-3xl font-bold mb-4 border-b-2 border-gray-400 pb-1">Mushroom Microdosing Capsules</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 mb-12">
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Capsules" alt="🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 20caps" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 20caps</h3>
+                            <p class="text-xs text-gray-400">₱1219</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 100</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="microdosing-capsule-20">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Capsules" alt="🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 40caps" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 40caps</h3>
+                            <p class="text-xs text-gray-400">₱2399</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 80</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="microdosing-capsule-40">View Product</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mushroom Infused Edibles Category --><h2 class="text-3xl font-bold mb-4 border-b-2 border-gray-400 pb-1">Mushroom Infused Edibles</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 mb-12">
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Chocolate" alt="🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 24 Blocks🍫" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 24 Blocks🍫</h3>
+                            <p class="text-xs text-gray-400">₱1549</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 50</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="chocolate-bar-24">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Chocolate" alt="🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 15 Blocks🍫" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 15 Blocks🍫</h3>
+                            <p class="text-xs text-gray-400">₱1349</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 60</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="chocolate-bar-15">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Chocolate" alt="🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 8 Blocks🍫" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 8 Blocks🍫</h3>
+                            <p class="text-xs text-gray-400">₱849</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 75</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="chocolate-bar-8">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Gummies" alt="🍄 SUPER SALE💯 🍄 GUMMIES🍬 5pcs" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 GUMMIES🍬 5pcs</h3>
+                            <p class="text-xs text-gray-400">₱949</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 90</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="gummies-5">View Product</button>
+                        </div>
+                    </div>
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Gummies" alt="🍄 SUPER SALE💯 🍄 GUMMIES🍬 10pcs" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🍄 SUPER SALE💯 🍄 GUMMIES🍬 10pcs</h3>
+                            <p class="text-xs text-gray-400">₱1799</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 85</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="gummies-10">View Product</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blotter Art Category --><h2 class="text-3xl font-bold mb-4 border-b-2 border-gray-400 pb-1">Blotter Art</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 mb-12">
+                    <div class="product-card rounded-lg overflow-hidden shadow-lg">
+                        <div class="product-card-image-wrapper"><img src="https://placehold.co/400x300/666666/1A1A1A?text=Blotter" alt="🎨 SUPER SALE💯 🎨 DSL🖼 1blot" class="w-full"></div>
+                        <div class="p-2 text-center">
+                            <h3 class="font-semibold text-xs sm:text-sm mb-1 truncate">🎨 SUPER SALE💯 🎨 DSL🖼 1blot</h3>
+                            <p class="text-xs text-gray-400">₱795</p>
+                             <p class="text-xs font-bold text-gray-300 mt-1">Stock: 120</p>
+                            <button class="w-full mt-2 btn-primary rounded-md py-1 text-xs sm:text-sm view-product-btn" data-product-id="dsl-blotter-1">View Product</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View Product Page (NEW) --><div id="view-product-page" class="page-content hidden">
+                <div class="flex items-center space-x-2 text-sm mb-4">
+                        <a data-target="products-page" class="nav-link text-gray-400 hover:text-gray-200">Products</a>
+                        <span>/</span>
+                        <span id="product-breadcrumb-name" class="text-white">Product Name</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="product-card-image-wrapper rounded-lg">
+                             <img id="product-page-image" src="https://placehold.co/600x450/666666/1A1A1A?text=Product" alt="Product Image" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="section-container-bg p-6 rounded-lg">
+                        <h1 id="product-page-title" class="text-3xl font-bold mb-2">Product Title</h1>
+                        <p id="product-page-price" class="text-2xl text-gray-300 mb-4">Price Range</p>
+                        
+                        <div class="text-sm text-gray-400 mb-4 space-y-1">
+                            <p><strong>Strain:</strong> <span id="product-page-strain">N/A</span></p>
+                            <p><strong>Potency:</strong> <span id="product-page-potency">N/A</span></p>
+                            <p><strong>Available:</strong> <span id="product-page-stock">0</span> pcs/grams</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="product-page-quantity" class="block mb-2 text-white">Quantity</label>
+                            <input type="number" id="product-page-quantity" name="quantity" min="1" value="1" class="w-full section-container-bg p-3 rounded-md border border-[#333333] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                        </div>
+                        <button id="add-to-cart-from-product-page-btn" class="w-full btn-primary rounded-md py-3 text-lg mb-4">Add to Cart</button>
+                        <button id="checkout-now-btn" class="w-full btn-primary rounded-md py-3 text-lg">Checkout Now</button>
+                        <div class="mt-6">
+                            <h2 class="text-xl font-bold mb-2">Description</h2>
+                            <p id="product-page-description" class="text-gray-400"></p>
+                            <h3 class="text-lg font-bold mt-4 mb-2">Reported Effects</h3>
+                            <div id="product-page-effects" class="flex flex-wrap gap-2">
+                                <!-- Effects will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <h2 class="text-2xl font-bold mb-4">Reviews</h2>
+                     <div id="product-reviews-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <p class="text-gray-400">No reviews for this product yet.</p>
+                     </div>
+                </div>
+                <div class="mt-12">
+                    <h2 class="text-2xl font-bold mb-4">Related Products</h2>
+                    <div id="related-products-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
+                        <p class="text-gray-400">No related products found.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Page (Updated Monochrome) --><div id="reviews-page" class="page-content hidden">
+                <h1 class="text-4xl font-bold text-center mb-8">Reviews</h1>
+                <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="main-content-bg p-4 rounded-lg shadow-lg">
+                        <p class="text-gray-300">★★★★★</p>
+                        <p class="mt-2">"Amazing quality and fast shipping! Will order again."</p>
+                        <p class="text-sm text-gray-400 mt-3">Purchased 🍄 JACK FROST❄️ 10.5g</p>
+                    </div>
+                    <div class="main-content-bg p-4 rounded-lg shadow-lg">
+                        <p class="text-gray-300">★★★★★</p>
+                        <p class="mt-2">"The chocolate bar was potent and delicious. Highly recommend."</p>
+                        <p class="text-sm text-gray-400 mt-3">Purchased 🍄 CHOCOLATE BAR 24 Blocks🍫</p>
+                    </div>
+                    <div class="main-content-bg p-4 rounded-lg shadow-lg">
+                        <p class="text-gray-300">★★★★★</p>
+                        <p class="mt-2">"Microdosing has never been easier. Great product!"</p>
+                        <p class="text-sm text-gray-400 mt-3">Purchased 🍄 MICRODOSING CAPSULE💊 20caps</p>
+                    </div>
+                     <div class="main-content-bg p-4 rounded-lg shadow-lg">
+                        <p class="text-gray-300">★★★★★</p>
+                        <p class="mt-2">"Stealth was perfect, arrived safely."</p>
+                        <p class="text-sm text-gray-400 mt-3">Purchased 🍄 TIDAL WAVE🌊 10.5g</p>
+                    </div>
+                </div>
+                 <div class="flex justify-center items-center space-x-2 mt-8">
+                    <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white">«</a>
+                    <a href="#" class="px-4 py-2 rounded-md btn-primary">1</a>
+                    <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white">2</a>
+                    <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white">3</a>
+                    <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white">»</a>
+                </div>
+            </div>
+
+            <!-- About Us Page (Updated Monochrome) --><div id="about-page" class="page-content hidden">
+                 <div class="page-block-bg rounded-lg p-6 mb-8 shadow-xl space-y-4">
+                    <h2 class="text-xl font-bold text-center mb-4">ABOUT MYCO PH 🇵🇭</h2>
+                    <p>For many years selling through different platforms, you meet a vendor with a lot of experience!<br>
+                    All our products are from high quality and produced by us and other trusted suppliers that are well known.</p>
+                    <p>We have switch from name many times in the past years to stay under the radar and make sure we are safe, you probably did an order at us in the past . =)</p>
+                    <p>Specialized in RETAIL/BULK shipments! Through all the past years we have many experience shipping parcel shipments into almost all part of the country. We use different shipping strategies for every order.</p>
+                    <p>We always looks from order to order on how to handle with top security in different places. </p>
+                    <p>If you have any questions, feel free to ask! Try an order at us and you will never regret!</p>
+                    <p class="font-bold text-center mt-4">MYCO PH 🇵🇭 - READ THAT AGAIN</p>
+                 </div>
+            </div>
+
+            <!-- PGP Page (Updated Monochrome) --><div id="pgp-page" class="page-content hidden space-y-8">
+                <div class="section-container-bg rounded-lg p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold mb-2">Security Notice</h2>
+                    <div class="page-block-bg p-4 rounded">For your protection and to ensure your privacy, we strongly recommend using PGP encryption for all communications with us. This includes sensitive information such as order details and shipping information. Encrypting your data with our PGP key ensures that only authorized parties can read it.</div>
+                </div>
+                 <div class="section-container-bg rounded-lg p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold mb-2">Why Use PGP Encryption?</h2>
+                    <div class="page-block-bg p-4 rounded">By encrypting your communications with us using this public PGP key, you ensure that sensitive information (such as order details and shipping information) is protected from unauthorized access. Only parties with the corresponding private key can decrypt and read the information, providing a secure and private way of communicating.</div>
+                </div>
+                 <div class="section-container-bg rounded-lg p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold mb-2">Our Public Key</h2>
+                    <div class="page-block-bg p-4 rounded">
+                        <textarea readonly class="w-full h-64 bg-transparent font-mono text-sm border-2 border-[#555555] p-2">-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mCINBGV3kY8BEADzqJ+BgI0OVdaNGuA0b+Adt3oo9dDc34dWCWWcxwNeA1NnE8FBJLo5Tk
+...
+hYDL+egcsFi2GU0t12GSdgnJq+L+3z8mowL+uSnOK+USXOi+71wgFz1bGS9XG
+=HY0L
+-----END PGP PUBLIC KEY BLOCK-----</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Page (Updated Monochrome) --><div id="cart-page" class="page-content hidden">
+                 <!-- Product Added Notification --><div id="cart-add-notification" class="hidden bg-[#28a745] text-white p-3 rounded-md mb-4 text-center">Product has been added to cart.</div>
+                
+                <div id="cart-content" class="page-block-bg rounded-lg p-6 shadow-xl">
+                    <h1 class="text-3xl font-bold mb-4 text-center">Cart</h1>
+                    
+                    <div id="cart-items-container" class="space-y-4 mb-6">
+                        <!-- Cart items will be dynamically loaded here --><div id="empty-cart-message" class="text-center text-gray-400">Your cart is empty.</div>
+                    </div>
+
+                    <div id="cart-summary" class="hidden">
+                        <div class="bg-[#2a2a2a] p-4 rounded-lg mb-6">
+                            <h2 class="text-xl font-bold mb-3">Price Breakdown</h2>
+                            <div class="flex justify-between items-center py-1">
+                                <span>Total</span>
+                                <span id="cart-total-price">0.00 USD</span>
+                            </div>
+                            <div class="flex justify-between items-center py-1 border-t border-gray-600 mt-2 pt-2">
+                                <span>Shipping Price</span>
+                                <span>USPS Priority (2 - 4 Day) [<span id="cart-shipping-price">15.00 USD</span>]</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-center justify-between py-2 border-t border-gray-600 mt-4 pt-4">
+                                <input type="text" placeholder="Enter a promo code" class="w-full sm:w-auto flex-grow section-container-bg p-2 rounded-md border border-[#555555] focus:outline-none focus:ring-2 focus:ring-gray-400 text-sm mr-0 sm:mr-2 mb-2 sm:mb-0">
+                                <button class="btn-primary rounded-md px-6 py-2 text-sm">Apply</button>
+                            </div>
+                        </div>
+
+                        <div id="login-to-checkout-message" class="page-block-bg p-4 rounded-lg text-center hidden">
+                            <p class="mb-3 text-red-300">To continue with checkout, you need to login first.</p>
+                            <button data-target="login-page" class="btn-primary rounded-md px-8 py-2 text-sm">Login</button>
+                        </div>
+                        
+                        <!-- Monero Conversion Bar (Hidden by default, shown when logged in) --><div id="monero-conversion-bar" class="hidden mt-6 bg-green-700 text-white rounded-md p-3 flex justify-between items-center text-sm">
+                            <span>XMR</span>
+                            <span id="monero-total-display">0.00 XMR</span>
+                            <button id="monero-checkout-btn" class="btn-primary bg-green-500 hover:bg-green-600 text-white rounded-md px-4 py-1 ml-4">Checkout</button>
+                        </div>
+                    </div>
+
+                    <div id="cart-checkout-details" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="section-container-bg p-4 rounded-lg">
+                            <h2 class="text-xl font-bold mb-3">Checkout Details</h2>
+                            <label for="vendor-pgp" class="block mb-2 text-white">Vendor PGP PUBLIC KEY</label>
+                            <textarea id="vendor-pgp" rows="6" class="w-full bg-gray-700 p-2 rounded-md text-sm break-all mb-4" readonly>-----BEGIN PGP PUBLIC KEY BLOCK-----
+mQINBGV3kY8BEADzqJ+BgI0OVdaNGuA0b+Adt3oo9dDc34dWCWWcxwNeA1NnE8FB
+JLo5Tk77d+K+7d/S...
+hYDL+egcsFi2GU0t12GSdgnJq+L+3z8mowL+uSnOK+USXOi+71wgFz1bGS9XG
+=HY0L
+-----END PGP PUBLIC KEY BLOCK-----</textarea>
+                            
+                            <label for="refund-address" class="block mb-2 text-white">Refund Address</label>
+                            <input type="text" id="refund-address" class="w-full section-container-bg p-3 rounded-md border border-[#555555] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                        </div>
+                        <div class="section-container-bg p-4 rounded-lg">
+                            <h2 class="text-xl font-bold mb-3">Shipping Information</h2>
+                            <textarea id="shipping-info" rows="10" placeholder="Encrypted shipping address (Name, Street, City, State Zip, Country)" class="w-full section-container-bg p-3 rounded-md border border-[#555555] focus:outline-none focus:ring-2 focus:ring-gray-400"></textarea>
+                            <p class="text-xs text-gray-500 mt-2">Please ensure your shipping information is encrypted with the vendor's PGP key.</p>
+                        </div>
+                    </div>
+                    <div id="cart-checkout-actions" class="hidden flex justify-end space-x-4 mt-6">
+                        <button id="go-back-to-cart-btn" class="btn-primary rounded-md px-6 py-2">Go Back</button>
+                        <button id="final-checkout-btn" class="btn-primary rounded-md px-6 py-2">Checkout</button>
+                    </div>
+                </div>
+
+                <div id="cart-summary-footer" class="fixed bottom-0 left-0 right-0 header-footer-bg text-white p-4 flex justify-between items-center shadow-lg hidden">
+                    <span class="text-lg font-bold">Total: <span id="footer-cart-total">0.00 USD</span></span>
+                    <button id="footer-checkout-btn" class="btn-primary rounded-md px-6 py-2">Checkout</button>
+                </div>
+            </div>
+
+            <!-- Login Page (Updated Monochrome) --><div id="login-page" class="page-content hidden">
+                <div class="max-w-md mx-auto">
+                    <h1 class="text-4xl font-bold text-center mb-8">Login</h1>
+                    <div class="page-block-bg rounded-lg p-8 shadow-xl space-y-6">
+                        <div>
+                            <label for="username" class="block mb-1 font-semibold text-white">Username</label>
+                            <input type="text" id="username" value="mycoph420" class="w-full section-container-bg p-3 rounded-md border border-[#333333] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                        </div>
+                        <div>
+                            <label for="password" class="block mb-1 font-semibold text-white">Password</label>
+                            <input type="password" id="password" value="********" class="w-full section-container-bg p-3 rounded-md border border-[#333333] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                        </div>
+                        <div class="section-container-bg rounded-md p-4 text-center">
+                            <p class="text-gray-400">Please click the broken circle to proceed</p>
+                             <div class="h-16 mt-2 flex items-center justify-center text-gray-400">
+                                 <svg class="w-full h-full" viewBox="0 0 200 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                     <!-- Mimicking the broken circles/lines with gray accent --><path d="M50 32C50 20 60 10 70 10" stroke="#AAAAAA" stroke-width="3" stroke-linecap="round"/>
+                                     <circle cx="70" cy="32" r="10" stroke="#AAAAAA" stroke-width="3" fill="none"/>
+                                     <path d="M100 32 C 100 20, 110 10, 120 10" stroke="#AAAAAA" stroke-width="3" stroke-linecap="round"/>
+                                     <circle cx="120" cy="32" r="10" stroke="#AAAAAA" stroke-width="3" fill="none"/>
+                                     <path d="M150 32 C 150 20, 160 10, 170 10" stroke="#AAAAAA" stroke-width="3" stroke-linecap="round"/>
+                                     <circle cx="170" cy="32" r="10" stroke="#AAAAAA" stroke-width="3" fill="none"/>
+                                 </svg>
+                             </div>
+                        </div>
+                         <button id="perform-login-btn" class="w-full btn-primary rounded-md py-3 text-lg">Login</button>
+                         <p class="text-center text-sm text-white">Do not have an account? <a href="#" class="font-bold hover:underline text-gray-300">Register here.</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder for Orders Page --><div id="orders-page" class="page-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl font-bold text-center mb-8">All Orders</h1>
+                    <div class="page-block-bg rounded-lg p-8 shadow-xl">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left table-auto">
+                                <thead>
+                                    <tr class="border-b border-gray-600">
+                                        <th class="px-4 py-2 font-semibold">Order ID</th>
+                                        <th class="px-4 py-2 font-semibold">Item Count</th>
+                                        <th class="px-4 py-2 font-semibold">Date</th>
+                                        <th class="px-4 py-2 font-semibold">Total</th>
+                                        <th class="px-4 py-2 font-semibold">Status</th>
+                                        <th class="px-4 py-2 font-semibold">Feedback</th>
+                                        <th class="px-4 py-2 font-semibold">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body">
+                                    <tr id="no-orders-row"><td colspan="7" class="text-center py-4 text-gray-400">No orders to display.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-center items-center space-x-2 mt-4">
+                            <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white hover:bg-gray-600 transition">«</a>
+                            <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white hover:bg-gray-600 transition">»</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder for Invoices Page --><div id="invoices-page" class="page-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl font-bold text-center mb-8">All Invoices</h1>
+                    <div class="page-block-bg rounded-lg p-8 shadow-xl">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left table-auto">
+                                <thead>
+                                    <tr class="border-b border-gray-600">
+                                        <th class="px-4 py-2 font-semibold">Invoice ID</th>
+                                        <th class="px-4 py-2 font-semibold">Item Count</th>
+                                        <th class="px-4 py-2 font-semibold">Date</th>
+                                        <th class="px-4 py-2 font-semibold">Total</th>
+                                        <th class="px-4 py-2 font-semibold">Status</th>
+                                        <th class="px-4 py-2 font-semibold">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoices-table-body">
+                                    <tr id="no-invoices-row"><td colspan="6" class="text-center py-4 text-gray-400">No invoices to display.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-center items-center space-x-2 mt-4">
+                            <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white hover:bg-gray-600 transition">«</a>
+                            <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white hover:bg-gray-600 transition">»</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder for View Invoice Page (Invoice #1998) --><div id="view-invoice-1998" class="page-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center space-x-2 text-sm mb-4">
+                        <a data-target="invoices-page" class="nav-link text-gray-400 hover:text-gray-200">Invoices</a>
+                        <span>/</span>
+                        <span id="invoice-breadcrumb">Viewing Invoice #1998</span>
+                    </div>
+
+                    <div class="page-block-bg rounded-lg p-6 mb-8 shadow-xl">
+                        <h2 class="text-2xl font-bold mb-4">Important Notice</h2>
+                        <div class="section-container-bg p-4 rounded-lg flex justify-between items-center">
+                            <p class="text-red-300">Please be advised that if payment is not received at the designated deposit address within 4 hours, your invoice will be automatically canceled.</p>
+                            <button class="btn-primary bg-red-600 hover:bg-red-700 text-white rounded-md px-4 py-2">Cancel Invoice</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div class="section-container-bg rounded-lg p-6 shadow-xl">
+                            <h2 class="text-2xl font-bold mb-4">Invoice Details</h2>
+                            <p><strong>Invoice ID:</strong> <span id="invoice-detail-id"></span></p>
+                            <p><strong>Date:</strong> <span id="invoice-detail-date"></span></p>
+                            <p><strong>Invoice Expiry:</strong> <span id="invoice-detail-expiry"></span></p>
+                            <p><strong>Time Until Expire:</strong> <span id="invoice-detail-time"></span></p>
+                            <p><strong>Invoice Status:</strong> <span id="invoice-detail-status"></span></p>
+                            <p><strong>Invoice Items:</strong> <span id="invoice-detail-items"></span></p>
+                            <p class="font-bold mt-4"><strong>Total Cost:</strong> <span id="invoice-detail-total"></span></p>
+                        </div>
+                        <div class="section-container-bg rounded-lg p-6 shadow-xl">
+                            <h2 class="text-2xl font-bold mb-4">Payment Instructions</h2>
+                            <p>Please send your payment of <strong class="text-green-400" id="invoice-payment-amount"></strong> to the following Monero address:</p>
+                            <pre class="bg-gray-700 p-2 rounded-md text-sm break-all">83JDC5PTgPUaRAZAptckB8RyvntabHUp9j9MmuLWqpQDGXwPLACD6a46fGJZIjESmpj7f0sfdkfk9diipowd5oyd</pre>
+                            <p class="mt-2">Current Confirmations: <span class="text-green-400">0/1</span> <span class="text-gray-500">(pending)</span></p>
+                            <p class="mt-4">After making the payment, please wait patiently for the transaction to receive sufficient blockchain confirmations.</p>
+                        </div>
+                    </div>
+
+                    <div class="page-block-bg rounded-lg p-6 shadow-xl">
+                        <h2 class="text-2xl font-bold mb-4">Products</h2>
+                        <div id="invoice-products-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Dynamic Products Here -->
+                        </div>
+                         <div class="flex justify-end mt-6">
+                            <button data-target="invoices-page" class="nav-link btn-primary rounded-md px-6 py-2">Back to Invoices</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder for Support Page --><div id="support-page" class="page-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl font-bold text-center mb-8">All Tickets</h1>
+                    <div class="page-block-bg rounded-lg p-8 shadow-xl">
+                        <div class="flex justify-end mb-4">
+                            <button class="btn-primary rounded-md px-6 py-2">New Ticket</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left table-auto">
+                                <thead>
+                                    <tr class="border-b border-gray-600">
+                                        <th class="px-4 py-2 font-semibold">Ticket ID</th>
+                                        <th class="px-4 py-2 font-semibold">Title</th>
+                                        <th class="px-4 py-2 font-semibold">Status</th>
+                                        <th class="px-4 py-2 font-semibold">Date</th>
+                                        <th class="px-4 py-2 font-semibold">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="5" class="text-center py-4 text-gray-400">No orders to display.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-center items-center space-x-2 mt-4">
+                            <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white hover:bg-gray-600 transition">«</a>
+                            <a href="#" class="px-4 py-2 rounded-md header-footer-bg text-white hover:bg-gray-600 transition">»</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder for Account Page --><div id="account-page" class="page-content hidden">
+                 <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl font-bold text-center mb-8">Account Management</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Change Password Block --><div class="section-container-bg rounded-lg p-6 shadow-xl space-y-4">
+                            <h2 class="text-2xl font-bold mb-2">Change Password</h2>
+                            <div>
+                                <label for="current-password" class="block mb-1 text-white">Current Password</label>
+                                <input type="password" id="current-password" class="w-full section-container-bg p-3 rounded-md border border-[#333333] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                            </div>
+                            <div>
+                                <label for="new-password" class="block mb-1 text-white">New password</label>
+                                <input type="password" id="new-password" class="w-full section-container-bg p-3 rounded-md border border-[#333333] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                            </div>
+                            <div>
+                                <label for="confirm-password" class="block mb-1 text-white">Confirm New Password</label>
+                                <input type="password" id="confirm-password" class="w-full section-container-bg p-3 rounded-md border border-[#333333] focus:outline-none focus:ring-2 focus:ring-gray-400">
+                            </div>
+                            <button class="w-full btn-primary rounded-md py-2">Change Password</button>
+                        </div>
+                        
+                        <!-- Change PGP Key Block --><div class="section-container-bg rounded-lg p-6 shadow-xl space-y-4">
+                            <h2 class="text-2xl font-bold mb-2">Change PGP Key</h2>
+                            <p class="text-gray-400 text-sm">Two-Factor Authentication (2FA) is enabled. Changing your public key without knowing the corresponding private key will render your account inaccessible.</p>
+                            <p class="text-gray-400 text-sm">PGP Key (RSA, DSA, and ECDSA [e0235519])</p>
+                            <textarea placeholder="Enter your public key" class="w-full h-32 section-container-bg p-3 rounded-md border border-[#333333] focus:outline-none focus:ring-2 focus:ring-gray-400"></textarea>
+                            <button class="w-full btn-primary rounded-md py-2">Update PGP Key</button>
+                        </div>
+
+                        <!-- Two Factor Authentication Block --><div class="section-container-bg rounded-lg p-6 shadow-xl col-span-1">
+                            <h2 class="text-2xl font-bold mb-2">Two Factor Authentication</h2>
+                            <p class="text-gray-400">Your account is not yet eligible to use this feature. Please check back after some time or on the PGP page.</p>
+                             <button class="w-full btn-primary rounded-md py-2 mt-4 opacity-50 cursor-not-allowed" disabled>Enable 2FA</button>
+                        </div>
+
+                         <!-- Management Block (Logout) --><div class="section-container-bg rounded-lg p-6 shadow-xl col-span-1">
+                            <h2 class="text-2xl font-bold mb-2">Management</h2>
+                             <button id="account-logout-btn" class="w-full btn-primary rounded-md py-2">Logout</button>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+        </main>
+
+        <!-- Footer --><footer class="header-footer-bg mt-12">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 flex justify-center items-center">
+                 <!-- Updated Footer Name --><p class="text-gray-400 text-sm font-semibold tracking-widest">MYCOPH</p>
+             </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pages = document.querySelectorAll('.page-content');
+            const mainNav = document.getElementById('main-nav');
+            const loggedInNav = document.getElementById('logged-in-nav');
+            const welcomeMessage = document.getElementById('welcome-message');
+            const loginBtn = document.getElementById('login-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const performLoginBtn = document.getElementById('perform-login-btn');
+            const accountLogoutBtn = document.getElementById('account-logout-btn');
+            const cartCountSpan = document.getElementById('cart-count');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const cartSummary = document.getElementById('cart-summary');
+            const loginToCheckoutMessage = document.getElementById('login-to-checkout-message');
+            const moneroConversionBar = document.getElementById('monero-conversion-bar');
+            const moneroCheckoutBtn = document.getElementById('monero-checkout-btn');
+            const cartAddNotification = document.getElementById('product-added-notification');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            const footerCartTotal = document.getElementById('footer-cart-total');
+            const cartSummaryFooter = document.getElementById('cart-summary-footer');
+            const moneroTotalDisplay = document.getElementById('monero-total-display');
+            const cartCheckoutDetails = document.getElementById('cart-checkout-details');
+            const cartCheckoutActions = document.getElementById('cart-checkout-actions');
+            const footerCheckoutBtn = document.getElementById('footer-checkout-btn');
+            const goBackToCartBtn = document.getElementById('go-back-to-cart-btn');
+            const finalCheckoutBtn = document.getElementById('final-checkout-btn');
+            const checkoutNowBtn = document.getElementById('checkout-now-btn');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+
+
+            let isLoggedIn = false;
+            let cart = [];
+            let completedOrders = [];
+            let invoices = [];
+            let userReviews = [];
+            let nextOrderId = 1998;
+            let reviewModal = document.getElementById('review-modal');
+            let submitReviewBtn = document.getElementById('submit-review-btn');
+            let cancelReviewBtn = document.getElementById('cancel-review-btn');
+            let currentReviewingOrderId = null;
+
+            const productData = {
+                'cupid-gates-10-5g': { id: 'cupid-gates-10-5g', name: '🍄 SUPER SALE💯 🍄 CUPID GATES💘 10.5g', price: 1680.00, priceRange: '₱1680', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Cupid+Gates', description: 'A potent and visually stunning strain known for its euphoric and uplifting effects. Perfect for creative endeavors or social gatherings.', category: 'Dried Mushrooms', stock: 50, strain_type: 'Psilocybe Cubensis', potency: 'High', effects: ['Euphoria', 'Visuals', 'Creativity', 'Uplifting'] },
+                'albino-a-plus-10-5g': { id: 'albino-a-plus-10-5g', name: '🍄 SUPER SALE💯 🍄 ALBINO A+🤍10.5g', price: 1680.00, priceRange: '₱1680', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Albino+A%2B', description: 'Known for its beautiful pale appearance and strong effects, Albino A+ offers a clean, energetic high.', category: 'Dried Mushrooms', stock: 45, strain_type: 'Psilocybe Cubensis', potency: 'High', effects: ['Energetic', 'Visuals', 'Spiritual'] },
+                'jack-frost-10-5g': { id: 'jack-frost-10-5g', name: '🍄 SUPER SALE💯 🍄 JACK FROST❄️ 10.5g', price: 1680.00, priceRange: '₱1680', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Jack+Frost', description: 'A unique and potent variety with a frosty appearance. Delivers intense visuals and a deep, introspective experience.', category: 'Dried Mushrooms', stock: 30, strain_type: 'Psilocybe Cubensis', potency: 'Very High', effects: ['Intense Visuals', 'Introspective', 'Body High'] },
+                'tidal-wave-10-5g': { id: 'tidal-wave-10-5g', name: '🍄 SUPER SALE💯 🍄 TIDAL WAVE🌊 10.5g', price: 1680.00, priceRange: '₱1680', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Tidal+Wave', description: 'Ride the wave of euphoria with this popular strain. Known for its balanced effects and pleasant journey.', category: 'Dried Mushrooms', stock: 60, strain_type: 'Psilocybe Cubensis', potency: 'Medium', effects: ['Balanced', 'Euphoria', 'Happy'] },
+                'pe6-10-5g': { id: 'pe6-10-5g', name: '🍄 SUPER SALE💯 🍄 PE6🍆 10.5g', price: 1680.00, priceRange: '₱1680', image: 'https://placehold.co/400x300/666666/1A1A1A?text=PE6', description: 'A classic for a reason. PE6 is a reliable strain that provides a powerful and well-rounded psychedelic experience.', category: 'Dried Mushrooms', stock: 70, strain_type: 'Psilocybe Cubensis', potency: 'High', effects: ['Classic High', 'Philosophical', 'Visuals'] },
+                'natalensis': { id: 'natalensis', name: '🍄 SUPER SALE💯 🍄 NATALENSIS🍜 (RARE💎)', price: 1280.00, priceRange: '5.5g -- ₱1280 / 10.5g -- ₱2460', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Natalensis', description: 'A rare and sought-after species, Psilocybe Natalensis offers a unique experience that many describe as cleaner and more euphoric than cubensis.', category: 'Dried Mushrooms', stock: 20, strain_type: 'Psilocybe Natalensis', potency: 'High', effects: ['Unique', 'Clean High', 'Euphoric'] },
+                'microdosing-capsule-20': { id: 'microdosing-capsule-20', name: '🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 20caps', price: 1219.00, priceRange: '₱1219', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Capsules', description: '20 precisely dosed capsules for your microdosing regimen. Enhance creativity, focus, and mood.', category: 'Mushroom Microdosing Capsules', stock: 100, strain_type: 'Blend', potency: 'Microdose', effects: ['Focus', 'Creativity', 'Mood Boost'] },
+                'microdosing-capsule-40': { id: 'microdosing-capsule-40', name: '🍄 SUPER SALE💯 🍄 MICRODOSING CAPSULE💊 40caps', price: 2399.00, priceRange: '₱2399', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Capsules', description: 'A larger supply of 40 microdosing capsules to support a longer-term wellness routine.', category: 'Mushroom Microdosing Capsules', stock: 80, strain_type: 'Blend', potency: 'Microdose', effects: ['Focus', 'Creativity', 'Wellness'] },
+                'chocolate-bar-24': { id: 'chocolate-bar-24', name: '🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 24 Blocks🍫', price: 1549.00, priceRange: '₱1549', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Chocolate', description: 'A delicious and potent mushroom-infused chocolate bar with 24 easy-to-dose blocks.', category: 'Mushroom Infused Edibles', stock: 50, strain_type: 'Infused Blend', potency: 'Varies per block', effects: ['Tasty', 'Convenient', 'Potent'] },
+                'chocolate-bar-15': { id: 'chocolate-bar-15', name: '🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 15 Blocks🍫', price: 1349.00, priceRange: '₱1349', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Chocolate', description: 'A smaller, 15-block version of our popular infused chocolate bar. Perfect for sharing or personal use.', category: 'Mushroom Infused Edibles', stock: 60, strain_type: 'Infused Blend', potency: 'Varies per block', effects: ['Tasty', 'Convenient'] },
+                'chocolate-bar-8': { id: 'chocolate-bar-8', name: '🍄 SUPER SALE💯 🍄 CHOCOLATE BAR 8 Blocks🍫', price: 849.00, priceRange: '₱849', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Chocolate', description: 'A personal-sized 8-block mushroom-infused chocolate bar for a single, powerful journey.', category: 'Mushroom Infused Edibles', stock: 75, strain_type: 'Infused Blend', potency: 'Varies per block', effects: ['Tasty', 'Personal Dose'] },
+                'gummies-5': { id: 'gummies-5', name: '🍄 SUPER SALE💯 🍄 GUMMIES🍬 5pcs', price: 949.00, priceRange: '₱949', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Gummies', description: '5 delicious and easy-to-dose mushroom-infused gummies. A fun and fruity way to take your dose.', category: 'Mushroom Infused Edibles', stock: 90, strain_type: 'Infused Blend', potency: 'Medium', effects: ['Fruity', 'Fun', 'Convenient'] },
+                'gummies-10': { id: 'gummies-10', name: '🍄 SUPER SALE💯 🍄 GUMMIES🍬 10pcs', price: 1799.00, priceRange: '₱1799', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Gummies', description: 'A 10-pack of our popular infused gummies. Great for sharing with friends.', category: 'Mushroom Infused Edibles', stock: 85, strain_type: 'Infused Blend', potency: 'Medium', effects: ['Fruity', 'Fun', 'Shareable'] },
+                'dsl-blotter-1': { id: 'dsl-blotter-1', name: '🎨 SUPER SALE💯 🎨 DSL🖼 1blot', price: 795.00, priceRange: '₱795', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Blotter', description: 'High-quality DSL blotter art. A collector\'s item known for its clean and potent effects.', category: 'Blotter Art', stock: 120, strain_type: 'LSD-25', potency: 'High (per blot)', effects: ['Visuals', 'Cerebral', 'Long-lasting'] },
+                's-isomer-ketamine': { id: 's-isomer-ketamine', name: 'S-Isomer Ketamine', price: 65.00, priceRange: '65.00 - 12000.00 USD', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Ketamine', description: 'High-quality S-Isomer Ketamine.', category: 'Legacy', stock: 100, strain_type: 'Ketamine', potency: 'High', effects: ['Dissociative', 'Euphoric'] },
+                'us-ecstasy-orange-tesla': { id: 'us-ecstasy-orange-tesla', name: 'US Ecstasy Orange Tesla CheckPoint 280MG', price: 8500.00, priceRange: '40.00 - 4800.00 USD', image: 'https://placehold.co/400x300/666666/1A1A1A?text=Orange+Tesla', description: 'Potent US Ecstasy pills.', category: 'Legacy', stock: 200, strain_type: 'MDMA', potency: '280MG', effects: ['Euphoric', 'Energetic', 'Social'] }
+            };
+
+
+            const updateLoginState = () => {
+                if (isLoggedIn) {
+                    loginBtn.classList.add('hidden');
+                    logoutBtn.classList.remove('hidden');
+                    loggedInNav.classList.remove('hidden');
+                    welcomeMessage.textContent = 'Welcome back, mycoph420';
+                } else {
+                    loginBtn.classList.remove('hidden');
+                    logoutBtn.classList.add('hidden');
+                    loggedInNav.classList.add('hidden');
+                }
+                updateCartDisplay();
+            };
+
+            const calculateCartTotal = () => {
+                return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            };
+
+            const phpToXmr = (phpAmount) => {
+                 // Dummy conversion rate: 1 XMR = 8500 PHP (for demonstration)
+                return (phpAmount / 8500).toFixed(8); 
+            };
+
+            const updateCartDisplay = () => {
+                cartItemsContainer.innerHTML = '';
+                const currentCartTotal = calculateCartTotal();
+                
+                if (cart.length === 0) {
+                    emptyCartMessage.classList.remove('hidden');
+                    cartSummary.classList.add('hidden');
+                    cartSummaryFooter.classList.add('hidden');
+                } else {
+                    emptyCartMessage.classList.add('hidden');
+                    cartSummary.classList.remove('hidden');
+                    
+                    cart.forEach((item, index) => {
+                        const cartItemDiv = document.createElement('div');
+                        cartItemDiv.classList.add('cart-item-card');
+                        cartItemDiv.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md">
+                            <div class="flex-grow">
+                                <h3 class="font-semibold">${item.name}</h3>
+                                <p class="text-sm text-gray-400">Quantity: ${item.quantity}</p>
+                                <p class="text-sm font-bold">₱${(item.price * item.quantity).toFixed(2)}</p>
+                            </div>
+                            <button class="remove-item-btn" data-index="${index}">&times;</button>
+                        `;
+                        cartItemsContainer.appendChild(cartItemDiv);
+                    });
+
+                    cartTotalPrice.textContent = `₱${currentCartTotal.toFixed(2)}`;
+                    
+                    if(isLoggedIn){
+                        moneroConversionBar.classList.remove('hidden');
+                        cartSummaryFooter.classList.remove('hidden');
+                        loginToCheckoutMessage.classList.add('hidden');
+                        footerCartTotal.textContent = `₱${(currentCartTotal + 15).toFixed(2)}`; // Assuming 15 is shipping
+                        moneroTotalDisplay.textContent = `${phpToXmr(currentCartTotal + 15)} XMR`;
+                    } else {
+                        moneroConversionBar.classList.add('hidden');
+                        cartSummaryFooter.classList.add('hidden');
+                        loginToCheckoutMessage.classList.remove('hidden');
+                    }
+                }
+                cartCountSpan.textContent = cart.length;
+            };
+
+            const showCartNotification = () => {
+                cartAddNotification.classList.remove('hidden', 'opacity-0');
+                cartAddNotification.classList.add('show');
+                setTimeout(() => {
+                    cartAddNotification.classList.remove('show');
+                    cartAddNotification.classList.add('opacity-0');
+                    setTimeout(() => cartAddNotification.classList.add('hidden'), 300);
+                }, 2000);
+            };
+            
+            const renderOrders = () => {
+                const ordersTableBody = document.getElementById('orders-table-body');
+                ordersTableBody.innerHTML = ''; // Clear existing
+
+                if (completedOrders.length === 0) {
+                    ordersTableBody.innerHTML = `<tr id="no-orders-row"><td colspan="7" class="text-center py-4 text-gray-400">No orders to display.</td></tr>`;
+                } else {
+                    completedOrders.forEach(order => {
+                        const newRow = ordersTableBody.insertRow(0);
+                        newRow.innerHTML = `
+                            <td class="px-4 py-2">#${order.id}</td>
+                            <td class="px-4 py-2">${order.items.length}</td>
+                            <td class="px-4 py-2">${order.date}</td>
+                            <td class="px-4 py-2">₱${order.total.toFixed(2)}</td>
+                            <td class="px-4 py-2"><span class="bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded">${order.status}</span></td>
+                            <td class="px-4 py-2 feedback-cell"></td>
+                            <td class="px-4 py-2"><button class="btn-primary rounded-md px-3 py-1 text-xs">Chat</button></td>
+                        `;
+                        const feedbackCell = newRow.querySelector('.feedback-cell');
+                        if (order.reviewed) {
+                            feedbackCell.innerHTML = `<span class="text-gray-400">Submitted</span>`;
+                        } else {
+                            const reviewBtn = document.createElement('button');
+                            reviewBtn.className = 'btn-primary rounded-md px-3 py-1 text-xs leave-review-btn';
+                            reviewBtn.textContent = 'Leave Review';
+                            reviewBtn.dataset.orderId = order.id;
+                            feedbackCell.appendChild(reviewBtn);
+                        }
+                    });
+                }
+            };
+            
+            const renderInvoices = () => {
+                const invoicesTableBody = document.getElementById('invoices-table-body');
+                invoicesTableBody.innerHTML = ''; // Clear
+
+                if (invoices.length === 0) {
+                    const noInvoicesRow = document.getElementById('no-invoices-row');
+                    if (noInvoicesRow) { // Check if the element exists
+                        invoicesTableBody.appendChild(noInvoicesRow);
+                        noInvoicesRow.classList.remove('hidden');
+                    } else {
+                         invoicesTableBody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-gray-400">No invoices to display.</td></tr>`;
+                    }
+                } else {
+                     invoices.forEach(invoice => {
+                        const newRow = invoicesTableBody.insertRow(0);
+                        const statusClass = invoice.status === 'Confirmed' ? 'bg-green-500 text-white' : 'bg-yellow-500 text-black';
+                        newRow.innerHTML = `
+                            <td class="px-4 py-2">#${invoice.id}</td>
+                            <td class="px-4 py-2">${invoice.items.length}</td>
+                            <td class="px-4 py-2">${invoice.date}</td>
+                            <td class="px-4 py-2">₱${invoice.total.toFixed(2)}</td>
+                            <td class="px-4 py-2"><span class="status-badge ${statusClass} text-xs font-semibold px-2 py-1 rounded">${invoice.status}</span></td>
+                            <td class="px-4 py-2"><button class="btn-primary rounded-md px-3 py-1 text-xs view-invoice-btn">View</button></td>
+                        `;
+                        newRow.querySelector('.view-invoice-btn').addEventListener('click', () => setActivePage('view-invoice-1998', invoice));
+                     });
+                }
+            };
+
+            const renderReviews = () => {
+                const reviewsContainer = document.getElementById('reviews-container');
+                // just prepend new reviews
+                userReviews.forEach(review => {
+                    const reviewElement = document.createElement('div');
+                    reviewElement.className = 'main-content-bg p-4 rounded-lg shadow-lg';
+                    reviewElement.innerHTML = `
+                        <p class="text-gray-300">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</p>
+                        <p class="mt-2">"${review.text}"</p>
+                        <p class="text-sm text-gray-400 mt-3">Purchased: ${review.productName}</p>
+                    `;
+                    reviewsContainer.prepend(reviewElement);
+                });
+                userReviews = []; // Clear after rendering to avoid duplicates
+            };
+
+
+            const setActivePage = (targetId, data = null) => {
+                pages.forEach(page => page.classList.add('hidden'));
+
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) targetPage.classList.remove('hidden');
+                
+                if (targetId === 'view-product-page' && data) {
+                    const productInfo = data;
+                    document.getElementById('product-breadcrumb-name').textContent = productInfo.name;
+                    document.getElementById('product-page-image').src = productInfo.image;
+                    document.getElementById('product-page-title').textContent = productInfo.name;
+                    document.getElementById('product-page-price').textContent = productInfo.priceRange;
+                    document.getElementById('product-page-description').textContent = productInfo.description;
+                    
+                    document.getElementById('product-page-strain').textContent = productInfo.strain_type || 'N/A';
+                    document.getElementById('product-page-potency').textContent = productInfo.potency || 'N/A';
+                    document.getElementById('product-page-stock').textContent = productInfo.stock || '0';
+
+                    const quantityInput = document.getElementById('product-page-quantity');
+                    quantityInput.value = 1;
+                    quantityInput.max = productInfo.stock || 100; // Set max quantity
+
+                    const effectsContainer = document.getElementById('product-page-effects');
+                    effectsContainer.innerHTML = '';
+                    if (productInfo.effects && productInfo.effects.length > 0) {
+                        productInfo.effects.forEach(effect => {
+                            const effectSpan = document.createElement('span');
+                            effectSpan.className = 'bg-gray-700 text-gray-300 text-xs font-semibold px-2.5 py-0.5 rounded';
+                            effectSpan.textContent = effect;
+                            effectsContainer.appendChild(effectSpan);
+                        });
+                    } else {
+                        effectsContainer.innerHTML = '<p class="text-gray-400 text-sm">No specific effects listed.</p>';
+                    }
+
+                    document.getElementById('add-to-cart-from-product-page-btn').dataset.productId = productInfo.id;
+                    checkoutNowBtn.dataset.productId = productInfo.id;
+                }
+                
+                if (targetId === 'view-invoice-1998' && data) {
+                    const invoice = data;
+                    const total = invoice.items.reduce((acc, item) => acc + item.price * item.quantity, 0) + 15;
+                    document.getElementById('invoice-breadcrumb').textContent = `Viewing Invoice #${invoice.id}`;
+                    document.getElementById('invoice-detail-id').textContent = `#${invoice.id}`;
+                    document.getElementById('invoice-detail-date').textContent = invoice.date;
+                    document.getElementById('invoice-detail-expiry').textContent = invoice.expiry;
+                    document.getElementById('invoice-detail-time').textContent = '3 hrs 59 mins';
+                    document.getElementById('invoice-detail-status').innerHTML = `<span class="${invoice.status === 'Confirmed' ? 'bg-green-500 text-white' : 'bg-yellow-500 text-black'} text-xs font-semibold px-2 py-1 rounded">${invoice.status}</span>`;
+                    document.getElementById('invoice-detail-items').textContent = invoice.items.length;
+                    document.getElementById('invoice-detail-total').textContent = `${phpToXmr(total)} XMR`;
+                    document.getElementById('invoice-payment-amount').textContent = `${phpToXmr(total)} XMR`;
+
+                    const productsContainer = document.getElementById('invoice-products-container');
+                    productsContainer.innerHTML = '';
+                    invoice.items.forEach(item => {
+                        productsContainer.innerHTML += `
+                            <div class="section-container-bg p-4 rounded-lg">
+                                <p class="font-bold text-lg">${item.name}</p>
+                                <p>Option: Quantity (${item.quantity})</p>
+                                <p>Price: ${phpToXmr(item.price * item.quantity)} XMR</p>
+                                <p>Shipping Option: USPS Priority (2 - 4 Day)</p>
+                                <p>Shipping Cost: ${phpToXmr(15)} XMR</p>
+                            </div>
+                        `;
+                    });
+
+                    // Simulate payment confirmation
+                    if (invoice.status === 'Awaiting Payment' && !invoice.timerSet) {
+                        invoice.timerSet = true;
+                        setTimeout(() => {
+                            invoice.status = 'Confirmed';
+                            const order = { ...invoice, status: 'Processing', reviewed: false, itemsSummary: invoice.items.map(i => i.name).join(', ') };
+                            completedOrders.push(order);
+                            
+                            // Update invoice status everywhere
+                            renderInvoices(); 
+                            
+                            const currentInvoicePage = document.getElementById('view-invoice-1998');
+                            if(currentInvoicePage && !currentInvoicePage.classList.contains('hidden')) {
+                                 document.getElementById('invoice-detail-status').innerHTML = `<span class="bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded">Confirmed</span>`;
+                            }
+
+                            alert("Payment Confirmed! Your order is now processing. You can see it on the 'Orders' page.");
+                            setActivePage('orders-page');
+
+                        }, 60000); // 1 minute
+                    }
+                }
+                
+                if(targetId === 'orders-page'){
+                    renderOrders();
+                }
+
+                if(targetId === 'invoices-page'){
+                    renderInvoices();
+                }
+                
+                if(targetId === 'reviews-page'){
+                    renderReviews();
+                }
+
+                // Update active state for all navs
+                document.querySelectorAll('.nav-link[data-target]').forEach(link => {
+                    link.classList.remove('active');
+                    const linkTarget = link.dataset.target;
+                    if (linkTarget === targetId || (targetId === 'view-product-page' && linkTarget === 'products-page') || (targetId === 'view-invoice-1998' && linkTarget === 'invoices-page') ) {
+                         link.classList.add('active');
+                    }
+                });
+
+                if (targetId === 'cart-page') {
+                    cartCheckoutDetails.classList.add('hidden');
+                    cartCheckoutActions.classList.add('hidden');
+                    updateCartDisplay();
+                }
+
+                window.scrollTo(0, 0);
+            };
+            
+            // Mobile navigation logic
+            hamburgerBtn.addEventListener('click', () => {
+                mobileNav.classList.toggle('hidden');
+            });
+
+            mobileNav.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.add('hidden');
+                });
+            });
+
+
+            document.querySelectorAll('[data-target], .view-product-btn').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    let targetId = e.currentTarget.dataset.target;
+                    let data = null;
+
+                    if (e.currentTarget.classList.contains('view-product-btn')) {
+                        const productId = e.currentTarget.dataset.productId;
+                        data = productData[productId];
+                        if (data) {
+                           targetId = 'view-product-page';
+                        } else {
+                           targetId = 'products-page';
+                        }
+                    }
+                    setActivePage(targetId, data);
+                });
+            });
+            
+            performLoginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                isLoggedIn = true;
+                if (cart.length > 0) {
+                    updateLoginState();
+                    setActivePage('cart-page');
+                } else {
+                     cart = []; // Keep cart empty if logging in without items
+                    updateLoginState();
+                    setActivePage('home-page'); // Go to home if cart was empty
+                }
+            });
+
+            [logoutBtn, accountLogoutBtn].forEach(btn => btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                isLoggedIn = false;
+                cart = [];
+                completedOrders = [];
+                invoices = [];
+                updateLoginState();
+                setActivePage('home-page');
+            }));
+
+            const addItemToCart = (productId, quantity) => {
+                 const product = productData[productId];
+                if (product && quantity > 0) {
+                    const existingItem = cart.find(item => item.id === productId);
+                    if (existingItem) {
+                        existingItem.quantity += quantity;
+                    } else {
+                        cart.push({ ...product, quantity: quantity });
+                    }
+                    showCartNotification();
+                    updateCartDisplay();
+                }
+            };
+
+            document.getElementById('add-to-cart-from-product-page-btn').addEventListener('click', (e) => {
+                const productId = e.target.dataset.productId;
+                const quantity = parseInt(document.getElementById('product-page-quantity').value);
+                addItemToCart(productId, quantity);
+            });
+
+            checkoutNowBtn.addEventListener('click', (e) => {
+                const productId = e.target.dataset.productId;
+                const quantity = parseInt(document.getElementById('product-page-quantity').value);
+                addItemToCart(productId, quantity);
+                setActivePage('cart-page');
+            });
+
+
+            cartItemsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-item-btn')) {
+                    const index = parseInt(e.target.dataset.index);
+                    cart.splice(index, 1);
+                    updateCartDisplay();
+                }
+            });
+
+            const proceedToCheckoutDetails = () => {
+                if (isLoggedIn) {
+                    cartSummary.classList.add('hidden');
+                    moneroConversionBar.classList.add('hidden');
+                    cartCheckoutDetails.classList.remove('hidden');
+                    cartCheckoutActions.classList.remove('hidden');
+                    cartSummaryFooter.classList.add('hidden');
+                } else {
+                    setActivePage('login-page');
+                }
+            }
+
+            moneroCheckoutBtn.addEventListener('click', proceedToCheckoutDetails);
+            footerCheckoutBtn.addEventListener('click', proceedToCheckoutDetails);
+
+            goBackToCartBtn.addEventListener('click', () => {
+                setActivePage('cart-page');
+            });
+
+            finalCheckoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) return;
+
+                const now = new Date();
+                const expiry = new Date(now.getTime() + 4 * 60 * 60 * 1000); // 4 hours from now
+
+                const newInvoice = {
+                    id: nextOrderId++,
+                    items: [...cart],
+                    date: now.toLocaleString(),
+                    expiry: expiry.toLocaleString(),
+                    status: 'Awaiting Payment',
+                    total: calculateCartTotal() + 15,
+                    timerSet: false
+                };
+                
+                invoices.push(newInvoice);
+
+                cart = [];
+                updateCartDisplay();
+                setActivePage('view-invoice-1998', newInvoice);
+            });
+
+            document.getElementById('orders-table-body').addEventListener('click', (e) => {
+                if(e.target.classList.contains('leave-review-btn')){
+                    currentReviewingOrderId = parseInt(e.target.dataset.orderId);
+                    reviewModal.classList.remove('hidden');
+                }
+            });
+
+            cancelReviewBtn.addEventListener('click', () => {
+                reviewModal.classList.add('hidden');
+                currentReviewingOrderId = null;
+            });
+
+            submitReviewBtn.addEventListener('click', () => {
+                const order = completedOrders.find(o => o.id === currentReviewingOrderId);
+                if(order){
+                    const rating = document.getElementById('review-rating').value;
+                    const text = document.getElementById('review-text').value;
+                    
+                    userReviews.push({
+                        rating: rating,
+                        text: text,
+                        productName: order.itemsSummary,
+                    });
+
+                    order.reviewed = true;
+                    reviewModal.classList.add('hidden');
+                    setActivePage('reviews-page');
+                }
+            });
+
+            setActivePage('home-page');
+            updateLoginState();
+        });
+    </script>
+
+</body>
+</html>

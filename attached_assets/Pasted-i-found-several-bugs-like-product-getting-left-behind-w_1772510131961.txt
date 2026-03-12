@@ -1,0 +1,27 @@
+i found several bugs like product getting left behind without delete button
+
+fix all the bugs and connections and their linkings for the changing of name  on my profile or vendor profile make sure that if a vendor changes name it appears globally. nothing gets left behind same goes with users also give the users ability do change appearance like changing user name etc 
+
+add an option for pgp encryption on all messages sent from user to vendor , vendor to admin, admin to vendor, and vendor to user do the fix globally. so all messages are safe and secured.
+
+on vendor profile make sure everything works here changes really applies
+
+add an option globally where you can upload via uploading directly or putting an image link.
+
+make sure that the dispute button is grayed out. if the user dont currently have an order shipped for 2 days thats where dispute option becomes activated.
+
+fix the carousel and card hover effect the sides gets obstructed with the end of the carousel container.
+
+add our members on the bottom of collection same style as how the vendor is showing on the middle of homepage use that as reference to " OUR MEMBERS " same styles
+
+fix " The collection" in header. it bugs when i try to change it, it never changes. address the issue and make sure changes appears. 
+
+lets put Gcash/Maya deposit on my dashboard page on the bottom of the vip button make sure that the user pays via qr code and the buyer have to upload the screenshot of the payment and we have to put our new role just like vendor and admin and user we have to add Exchanger role they are the one who will see the deposits from users  enhance this add some action buttons and make sure that the exchanger can see the full information of this depositor add search for exchanger add sounds that we already have the ping and notification (1) numbers too sophisticate it make sure it has no bugs. basically this is a manual deposit.
+
+enhance the whole admin panel make sure everything is linked up correctly and working properly.
+
+enhance the design of the carousel on mobile we must be able to see it better on mobile cause we have a lot of mobile users design accordingly use flexbox etc which ever suits your mood.
+
+make sure dispute is grayed out to prevent user spamming or using it for no reason. make sure  that the logic behind it is for the user to have 1 order shipped for 7 days and still not being delivered. and once delivered it becomes grayed out again.
+
+The collection on homepage cards can you make this a carousel with two columns and it also slides on its self and make the design responsive across all devices so they can appreciate the design.

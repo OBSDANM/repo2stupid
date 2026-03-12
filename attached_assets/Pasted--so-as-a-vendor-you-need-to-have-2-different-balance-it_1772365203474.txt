@@ -1,0 +1,21 @@
+
+so as a vendor you need to have 2 different balance it should be pending balance and real balance :
+pending balance stands for when they got an order and before it becomes their actual balance the seller have to deliver it on his end and for the buyer to confirm the delivery and if the buyer didnt confirm the confirmation button on his order after 2 days it will be automatically confirmed by the system.
+
+now we need the system for the withdrawal it should have two options showing on the page for vendor withdrawal
+Pending Balance:
+Available Balance:
+Choose withdrawal method
+gcash
+maya
+
+user puts his phone number and send
+
+the admin will see this and this should be on its admin panel "admins" page for transaction management and confirming it cause it should show pending first on the vendor page once they confirmed and the admin will send the payment through their choosen method basically after that the admin will choose complete and it will show on vendor transaction list on withdrawal below that the transaction has been confirmed and its been sent to his payment method already.
+then once the user logged in or guest user on checkout page if the user doesnt have balance it will popup a qr code and upload a screenshot  *img upload* feature there on popup modal and that will show on admin new page " user deposit this page should show transaction list search and action button for confirming or declining the transaction of the user make sure this works with the wallet system that we have.
+
+then once the user logged in or guest user on checkout page if the user doesnt have balance it will popup a qr code and upload a screenshot  *img upload* feature there on popup modal and that will show on admin new page " user deposit this page should show transaction list search and action button for confirming or declining the transaction of the user make sure this works with the wallet system that we have.
+
+once the vendor doesnt have vendor all his listing will be removed.
+
+lets add Become a Vendor  on top of admin panel and vendor panel and there we put a system where the user is required to have a limit on how much is the price of what they will sell so forexample the most expensive product they will sell is 10000 php it means that they have to deposit that amount initially and cant put price on their product greater than 10000
